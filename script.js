@@ -16,56 +16,50 @@ function updateCounter() {
 updateCounter();
 setInterval(updateCounter, 1000);
 
-// ---- Moments book (page-turn photo book) ----
-const MOMENTS = [
-  { src: "images/moments/6174774950347084796.jpg", cap: "Wherever we stand together feels like home 🏠♥" },
-  { src: "images/moments/6174774950347084801.jpg", cap: "The sun sets, but we don't 🌅 — us at our first beach" },
-  { src: "images/moments/6174774950347084765.jpg", cap: "Roses because you deserve flowers on every ordinary day 🌹" },
-  { src: "images/moments/6174774950347084764.jpg", cap: "One year down, forever to go 🎀 Happy Anniversary, my love" },
-  { src: "images/moments/6174774950347084773.jpg", cap: "Every door is better when we walk through it side by side ✨" },
-  { src: "images/moments/6174774950347084761.jpg", cap: "Merry first Christmas, my favourite person 🎄 — 祝你圣诞快乐" },
-  { src: "images/moments/6174774950347084760.jpg", cap: "One of a thousand smiles you gave me 😊" },
-  { src: "images/moments/6174774950347084762.jpg", cap: "小小的一刻，大大的幸福 💕" },
-  { src: "images/moments/6174774950347084763.jpg", cap: "You, mid-laugh — my favourite view in the world 😍" },
-  { src: "images/moments/6174774950347084766.jpg", cap: "Happiness is this exact moment, with you 💖" },
-  { src: "images/moments/6174774950347084767.jpg", cap: "Some memories just feel warm 🌤" },
-  { src: "images/moments/6174774950347084768.jpg", cap: "If I could re-live one day, it'd be this one 🔄❤" },
-  { src: "images/moments/6174774950347084769.jpg", cap: "我们的小日子，慢慢过 🥰" },
-  { src: "images/moments/6174774950347084770.jpg", cap: "Proof that my best days all include you 📸" },
-  { src: "images/moments/6174774950347084771.jpg", cap: "A memory I keep in my pocket 🌸" },
-  { src: "images/moments/6174774950347084772.jpg", cap: "The world is nicer through your eyes 👀💫" },
-  { src: "images/moments/6174774950347084774.jpg", cap: "Keep this one — we'll show it to our future selves 🥹" },
-  { src: "images/moments/6174774950347084775.jpg", cap: "Sweet like the day we took this 🍬" },
-  { src: "images/moments/6174774950347084776.jpg", cap: "你笑起来的时候，全世界都亮了 ✨" },
-  { src: "images/moments/6174774950347084777.jpg", cap: "Just us, being us — my favourite thing 🫶" },
-  { src: "images/moments/6174774950347084778.jpg", cap: "Another page in our forever book 📖" },
-  { src: "images/moments/6174774950347084779.jpg", cap: "I'd pick this moment a hundred times over 💯" },
-  { src: "images/moments/6174774950347084780.jpg", cap: "87 + 13 = 100, and this photo proves it 💗" },
-  { src: "images/moments/6174774950347084781.jpg", cap: "Little moments, big love 🌷" },
-  { src: "images/moments/6174774950347084782.jpg", cap: "Held, happy, home 💞" },
-  { src: "images/moments/6174774950347084783.jpg", cap: "The kind of day I want on repeat 🔁💕" },
-  { src: "images/moments/6174774950347084784.jpg", cap: "You make ordinary feel like magic 🪄" },
-  { src: "images/moments/6174774950347084785.jpg", cap: "我的心事，都是你 💌" },
-  { src: "images/moments/6174774950347084786.jpg", cap: "Some smiles are worth the whole album 😁" },
-  { src: "images/moments/6174774950347084787.jpg", cap: "Collecting days with you like treasures 🗃❤" },
-  { src: "images/moments/6174774950347084788.jpg", cap: "Look how happy we are — let's always be this 🥲❤" },
-  { src: "images/moments/6174774950347084789.jpg", cap: "A soft moment for a soft heart 🍑" },
-  { src: "images/moments/6174774950347084790.jpg", cap: "This one lives in my heart rent-free 🏠💗" },
-  { src: "images/moments/6174774950347084791.jpg", cap: "The best things are captured by accident 📷" },
-  { src: "images/moments/6174774950347084792.jpg", cap: "陪你走过的每一段路，都值得 🛤" },
-  { src: "images/moments/6174774950347084793.jpg", cap: "Your hand fits mine just right 🤝❤" },
-  { src: "images/moments/6174774950347084794.jpg", cap: "Sunshine follows you everywhere ☀️" },
-  { src: "images/moments/6174774950347084795.jpg", cap: "Documented proof: we're cute 📝😎" },
-  { src: "images/moments/6174774950347084797.jpg", cap: "Moments like this are why memories exist ✨" },
-  { src: "images/moments/6174774950347084798.jpg", cap: "Keep scrolling, our story gets better 📚" },
-  { src: "images/moments/6174774950347084799.jpg", cap: "You + me = my favourite equation ➕" },
-  { src: "images/moments/6174774950347084800.jpg", cap: "如果时间可以停在这一刻 ⏸️💕" },
-  { src: "images/moments/6174774950347084802.jpg", cap: "Every page of us, I never want to end 📃" },
-  { src: "images/moments/6174774950347084803.jpg", cap: "Sweetest person I know — and it's documented 🍭" },
-  { src: "images/moments/6174774950347084804.jpg", cap: "We didn't take enough photos that day — let's go back 🚶‍♂️🚶‍♀️" },
-  { src: "images/moments/6174774950347084805.jpg", cap: "This is what 'us' looks like 💑💗" },
-  { src: "images/moments/6174774950347084806.jpg", cap: "Last page — for now. The book keeps writing itself 🖤 The rest is still unwritten ✍️" },
-];
+// ---- Moments albums (page-turn photo books) ----
+const ALBUMS = {
+  selfies: [
+    { src: "images/moments/selfies/01.jpg", cap: "The first of many selfies together 🤳 my favourite person" },
+    { src: "images/moments/selfies/02.jpg", cap: "You + me + one small screen = happiness 💕" },
+    { src: "images/moments/selfies/03.jpg", cap: "每一次和你自拍，都觉得好幸福 😊" },
+    { src: "images/moments/selfies/04.jpg", cap: "Same angle, same smile, endless love ♾️" },
+    { src: "images/moments/selfies/05.jpg", cap: "Stitch mode: ON, missing you: OFF 💙" },
+    { src: "images/moments/selfies/06.jpg", cap: "The weird ones are always the best ones 😜 — 独家珍藏版" },
+    { src: "images/moments/selfies/07.jpg", cap: "Christmas selfies hit different when it's with you 🎄✨" },
+  ],
+  photos: [
+    { src: "images/moments/photos/01.jpg", cap: "Just us, side by side — my favourite place to be 🏠♥" },
+    { src: "images/moments/photos/02.jpg", cap: "安静地站在一起，就是最好的时光 💗" },
+    { src: "images/moments/photos/03.jpg", cap: "Two hearts, one photo, zero words needed 🫶" },
+    { src: "images/moments/photos/04.jpg", cap: "Every photo with you belongs in a frame 🖼️" },
+    { src: "images/moments/photos/05.jpg", cap: "你靠在我肩膀的样子，我永远记得 ✨" },
+    { src: "images/moments/photos/06.jpg", cap: "Caught being cute again — it's a habit now 😌" },
+    { src: "images/moments/photos/07.jpg", cap: "Some photos just feel warm 🌤️" },
+    { src: "images/moments/photos/08.jpg", cap: "Documented proof: we're adorable 📸💯" },
+    { src: "images/moments/photos/09.jpg", cap: "Silly hats, serious love 🎩❤️" },
+    { src: "images/moments/photos/10.jpg", cap: "A zoo full of animals, and I only had eyes for you 🦑" },
+    { src: "images/moments/photos/11.jpg", cap: "The sun set, but we didn't — our first beach 🌅" },
+    { src: "images/moments/photos/12.jpg", cap: "First adventure out there together — same door, same direction ✈️" },
+    { src: "images/moments/photos/13.jpg", cap: "Merry first Christmas, my favourite person 🎄 祝你圣诞快乐" },
+    { src: "images/moments/photos/14.jpg", cap: "14 Feb — the first Valentine's that officially counted 🌹" },
+    { src: "images/moments/photos/15.jpg", cap: "One year of loving you, celebrated just right 🎀" },
+    { src: "images/moments/photos/16.jpg", cap: "Anniversary blooms for my forever Valentine 💐" },
+  ],
+  others: [
+    { src: "images/moments/others/01.jpg", cap: "Stitch says hi 💙 our first little blue moment" },
+    { src: "images/moments/others/02.jpg", cap: "拍立得的样子，就是爱情的模样 🏼" },
+    { src: "images/moments/others/03.jpg", cap: "A heart made of two hands — ours 🫶" },
+    { src: "images/moments/others/04.jpg", cap: "The little moments in between — my POV, always you 👀💕" },
+    { src: "images/moments/others/05.jpg", cap: "You teaching me, me pretending to listen 😌📚 — 最好的老师" },
+    { src: "images/moments/others/06.jpg", cap: "Matriculation + 4.0 + you = my best chapter yet 🎓" },
+    { src: "images/moments/others/07.jpg", cap: "Where the flirting all began 😏 那时候的心动，现在还是" },
+    { src: "images/moments/others/08.jpg", cap: "Concert nights are better with you in the crowd 🎛️" },
+    { src: "images/moments/others/09.jpg", cap: "Haidilao date — you feed me well, in every way 🍲❤️" },
+    { src: "images/moments/others/10.jpg", cap: "Round two, because one is never enough 😂🍜" },
+    { src: "images/moments/others/11.jpg", cap: "Celebrating your birthday = my favourite annual event 🎂" },
+    { src: "images/moments/others/12.jpg", cap: "The drum beats, my heart beats faster — all for you 🥁💘" },
+  ],
+};
 
 const book = document.getElementById("book");
 const page = document.getElementById("page");
@@ -74,14 +68,17 @@ const pageCap = document.getElementById("page-caption");
 const pageNum = document.getElementById("page-num");
 const btnPrev = document.getElementById("book-prev");
 const btnNext = document.getElementById("book-next");
+const albumTabs = document.getElementById("album-tabs");
+let currentAlbum = "selfies";
 let current = 0;
 let animating = false;
 
 function render() {
-  const m = MOMENTS[current];
+  const m = ALBUMS[currentAlbum][current];
+  pageImg.style.display = "";
   pageImg.src = m.src;
   pageCap.textContent = m.cap;
-  pageNum.textContent = (current + 1) + " / " + MOMENTS.length;
+  pageNum.textContent = (current + 1) + " / " + ALBUMS[currentAlbum].length;
 }
 
 function turn(dir) {
@@ -89,12 +86,33 @@ function turn(dir) {
   animating = true;
   page.classList.add("turning");
   setTimeout(() => {
-    current = (current + dir + MOMENTS.length) % MOMENTS.length;
+    current = (current + dir + ALBUMS[currentAlbum].length) % ALBUMS[currentAlbum].length;
     render();
     page.classList.remove("turning");
     animating = false;
   }, 280);
 }
+
+function switchAlbum(album) {
+  if (animating || album === currentAlbum) return;
+  animating = true;
+  page.classList.add("turning");
+  document.querySelectorAll(".album-tab").forEach((t) =>
+    t.classList.toggle("active", t.dataset.album === album)
+  );
+  setTimeout(() => {
+    currentAlbum = album;
+    current = 0;
+    render();
+    page.classList.remove("turning");
+    animating = false;
+  }, 280);
+}
+
+albumTabs.addEventListener("click", (e) => {
+  const tab = e.target.closest(".album-tab");
+  if (tab) switchAlbum(tab.dataset.album);
+});
 
 book.addEventListener("click", (e) => {
   if (e.target.closest(".book-btn")) return;
@@ -110,9 +128,7 @@ document.addEventListener("keydown", (e) => {
 
 // first image
 render();
-pageImg.onerror = function () {
-  this.style.display = "none";
-};
+
 
 // ============================================================
 //  Letters 💌 (saved on this device + optional email via EmailJS)

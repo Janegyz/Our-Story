@@ -251,7 +251,33 @@ h2 {
 .tl-body h3 { color: var(--pink-deep); margin: 0.2rem 0 0.4rem; }
 .tl-body p { color: var(--muted); font-size: 0.95rem; }
 
-/* ---------- moments book ---------- */
+/* ---------- moments albums ---------- */
+.album-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.album-tab {
+  background: var(--white);
+  border: 2px solid var(--pink-soft);
+  color: var(--pink-deep);
+  border-radius: 999px;
+  padding: 0.55rem 1.4rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.album-tab:hover { border-color: var(--pink); }
+.album-tab.active {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--white);
+}
+
 .book {
   position: relative;
   max-width: 520px;
