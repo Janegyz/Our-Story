@@ -147,6 +147,7 @@ const LOVE_EMAILS = {
   "Jane": "janegohyizing@gmail.com",
 };
 const STORAGE_KEY = "love-letters-jy-yz";
+window.LOVE_STORAGE_KEY = STORAGE_KEY;
 
 const formFrom = document.getElementById("letter-from");
 const formTo = document.getElementById("letter-to");
@@ -228,7 +229,7 @@ function importLetterFromHash() {
   }
 }
 
-sendBtn.addEventListener("click", () => {
+sendBtn.addEventListener("click", async () => {
   const message = formText.value.trim();
   if (!message) {
     statusEl.textContent = "write a little something first 🥺";
@@ -248,19 +249,40 @@ sendBtn.addEventListener("click", () => {
   showLetters();
   formText.value = "";
 
-  // copy the shareable link for the other partner
-  const shareUrl = location.origin + location.pathname + encodeLetter(letter);
-  const statusText = "saved to our love book 💌 — link copied, send it to ";
-  const copyBtn = document.getElementById("copy-link-btn");
-  if (copyBtn) copyBtn.dataset.url = shareUrl;
+  // upload to the cloud so the other partner sees it too
+  let clouded = false;
+  if (window.LoveCloud) {
+    sendBtn.disabled = true;
+    statusEl.textContent = "uploading to our cloud… ☁️";
+    statusEl.className = "status";
+    try {
+      await window.LoveCloud.pushLetter(letter);
+      clouded = true;
+    } catch (err) {
+      console.error(err);
+    }
+    sendBtn.disabled = false;
+  }
 
+  if (clouded) {
+    statusEl.className = "status ok";
+    statusEl.textContent = "saved to our love book & uploaded to the cloud ☁️💌";
+    return;
+  }
+
+  // cloud unavailable — fall back to the shareable link
+  const shareUrl = location.origin + location.pathname + encodeLetter(letter);
   statusEl.className = "status ok";
   statusEl.textContent = "";
   const link = document.createElement("a");
   link.href = shareUrl;
-  link.textContent = statusText + (letter.to === "Jun Yong" ? "Jun Yong 💙" : "Jane 💗") + " 👇";
+  link.textContent =
+    "saved to our love book 💌 — cloud not set up yet, link copied, send it to " +
+    (letter.to === "Jun Yong" ? "Jun Yong 💙" : "Jane 💗") + " 👇";
   link.style.wordBreak = "break-all";
   statusEl.appendChild(link);
+  const copyBtn = document.getElementById("copy-link-btn");
+  if (copyBtn) copyBtn.dataset.url = shareUrl;
 });
 
 // copy share link button
@@ -295,3 +317,22 @@ if (imported) {
 }
 
 showLetters();
+
+// ---- live cloud sync ----
+// When the cloud is configured, listen for new letters and show them
+// automatically (also while the page is open).
+if (window.LoveCloud) {
+  window.LoveCloud.subscribeLetters((added) => {
+    if (added > 0) {
+      showLetters();
+      const statusEl3 = document.getElementById("letter-status");
+      if (statusEl3 && !statusEl3.textContent) {
+        statusEl3.className = "status ok";
+        statusEl3.textContent =
+          added === 1
+            ? "a new letter arrived 💌"
+            : added + " new letters arrived 💌";
+      }
+    }
+  });
+}
