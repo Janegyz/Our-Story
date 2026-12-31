@@ -154,7 +154,7 @@
   <!-- Letters -->
   <section id="letters" class="section">
     <h2>Letters to each other 💌</h2>
-    <p class="intro">leave a little love note — it goes straight to both your emails.</p>
+    <p class="intro">leave a little love note — it saves to the love book, and you can copy a link to send it to your other half.</p>
     <div class="letter-form">
       <label>From</label>
       <select id="letter-from">
@@ -179,16 +179,10 @@
       </div>
       <textarea id="letter-text" rows="5" placeholder="write something sweet… emoji and 中文 are welcome 💕"></textarea>
 
-      <button id="send-btn">Send our love ✉️</button>
+      <button id="send-btn">Save to our love book 💌</button>
+      <button id="copy-link-btn" class="copy-btn">copy letter link 🔗</button>
       <p id="letter-status" class="status" role="status"></p>
     </div>
-
-    <!-- Netlify form: records every letter permanently in the Netlify dashboard -->
-    <form name="love-letters" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input type="text" name="from" />
-      <input type="text" name="to" />
-      <textarea name="message"></textarea>
-    </form>
 
     <h2 class="letters-title">Sent letters 📬</h2>
     <div id="letters-sent"></div>

@@ -200,24 +200,35 @@ function showLetters() {
 }
 
 async function sendEmail(letter) {
-  // Submit to Netlify Forms — recorded permanently in the Netlify dashboard
-  // (site name: ourjj-story). Emails are configured separately in Netlify.
-  const body = new URLSearchParams({
-    "form-name": "love-letters",
-    from: letter.from,
-    to: letter.to,
-    message: letter.message,
-  });
-  const res = await fetch("/", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: body.toString(),
-  });
-  if (!res.ok) throw new Error("Netlify Forms error " + res.status);
+  // Letters are stored on-device; "share link" lets the other partner
+  // import them on their device. No server needed.
   return { recorded: true };
 }
 
-sendBtn.addEventListener("click", async () => {
+// ---- Shareable letter links ----
+// A letter is encoded into the URL hash so the other partner can open
+// the link and the letter is added to their notebook automatically.
+function encodeLetter(letter) {
+  return "#" + btoa(unescape(encodeURIComponent(JSON.stringify(letter))));
+}
+
+function importLetterFromHash() {
+  if (!location.hash || location.hash.length < 10) return null;
+  try {
+    const letter = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+    if (!letter || !letter.from || !letter.message) return null;
+    const letters = loadLetters();
+    // skip if already imported
+    if (letters.some((l) => l.time === letter.time)) return null;
+    letters.push(letter);
+    saveLetters(letters);
+    return letter;
+  } catch {
+    return null;
+  }
+}
+
+sendBtn.addEventListener("click", () => {
   const message = formText.value.trim();
   if (!message) {
     statusEl.textContent = "write a little something first 🥺";
@@ -231,29 +242,56 @@ sendBtn.addEventListener("click", async () => {
     time: Date.now(),
   };
 
-  sendBtn.disabled = true;
-  statusEl.textContent = "sending… ✉️";
-  statusEl.className = "status";
-
-  let recorded = false;
-  try {
-    const result = await sendEmail(letter);
-    recorded = result.recorded;
-  } catch (err) {
-    console.error(err);
-  }
-
   const letters = loadLetters();
   letters.push(letter);
   saveLetters(letters);
   showLetters();
   formText.value = "";
 
+  // copy the shareable link for the other partner
+  const shareUrl = location.origin + location.pathname + encodeLetter(letter);
+  const statusText = "saved to our love book 💌 — link copied, send it to ";
+  const copyBtn = document.getElementById("copy-link-btn");
+  if (copyBtn) copyBtn.dataset.url = shareUrl;
+
   statusEl.className = "status ok";
-  statusEl.textContent = recorded
-    ? "recorded in our love book 💌 (see it in Netlify → Forms)"
-    : "couldn't reach the love book — check your connection and try again 🥺";
-  sendBtn.disabled = false;
+  statusEl.textContent = "";
+  const link = document.createElement("a");
+  link.href = shareUrl;
+  link.textContent = statusText + (letter.to === "Jun Yong" ? "Jun Yong 💙" : "Jane 💗") + " 👇";
+  link.style.wordBreak = "break-all";
+  statusEl.appendChild(link);
 });
+
+// copy share link button
+const copyBtn = document.getElementById("copy-link-btn");
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    const url = copyBtn.dataset.url;
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      copyBtn.textContent = "link copied ♥";
+      setTimeout(() => (copyBtn.textContent = "copy letter link 🔗"), 2000);
+    } catch {
+      // clipboard blocked — select the link text as fallback
+      const range = document.createRange();
+      range.selectNode(statusEl.querySelector("a"));
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  });
+}
+
+// check for an imported letter when the page loads
+const imported = importLetterFromHash();
+if (imported) {
+  showLetters();
+  history.replaceState(null, "", location.pathname);
+  const statusEl2 = document.getElementById("letter-status");
+  statusEl2.className = "status ok";
+  statusEl2.textContent = "a letter from " + imported.from + " was added to your love book 💌";
+}
 
 showLetters();

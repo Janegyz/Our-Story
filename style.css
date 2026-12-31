@@ -413,6 +413,19 @@ h2 {
 }
 #send-btn:disabled { opacity: 0.6; cursor: wait; }
 
+.copy-btn {
+  background: var(--white);
+  color: var(--pink-deep);
+  border: 2px solid var(--pink);
+  border-radius: 999px;
+  padding: 0.7rem 1.6rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.copy-btn:hover { background: var(--pink-soft); }
+
 .status {
   text-align: center;
   font-size: 0.9rem;
