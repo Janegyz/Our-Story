@@ -200,31 +200,21 @@ function showLetters() {
 }
 
 async function sendEmail(letter) {
-  if (!EMAILJS.serviceId || !EMAILJS.templateId || !EMAILJS.publicKey) {
-    return { configured: false };
-  }
-  const url = "https://api.emailjs.com/api/v1.0/email/send";
-  const payload = {
-    service_id: EMAILJS.serviceId,
-    template_id: EMAILJS.templateId,
-    user_id: EMAILJS.publicKey,
-    template_params: {
-      from_name: letter.from,
-      to_name: letter.to,
-      message: letter.message,
-      // send a copy to both partners
-      to_email: LOVE_EMAILS[letter.to],
-      reply_to_email: LOVE_EMAILS[letter.from],
-      cc_email: LOVE_EMAILS[letter.from] + "," + LOVE_EMAILS[letter.to],
-    },
-  };
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+  // Submit to Netlify Forms — recorded permanently in the Netlify dashboard
+  // (site name: ourjj-story). Emails are configured separately in Netlify.
+  const body = new URLSearchParams({
+    "form-name": "love-letters",
+    from: letter.from,
+    to: letter.to,
+    message: letter.message,
   });
-  if (!res.ok) throw new Error("EmailJS error " + res.status);
-  return { configured: true };
+  const res = await fetch("/", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body.toString(),
+  });
+  if (!res.ok) throw new Error("Netlify Forms error " + res.status);
+  return { recorded: true };
 }
 
 sendBtn.addEventListener("click", async () => {
@@ -245,10 +235,10 @@ sendBtn.addEventListener("click", async () => {
   statusEl.textContent = "sending… ✉️";
   statusEl.className = "status";
 
-  let emailed = false;
+  let recorded = false;
   try {
     const result = await sendEmail(letter);
-    emailed = result.configured;
+    recorded = result.recorded;
   } catch (err) {
     console.error(err);
   }
@@ -260,9 +250,9 @@ sendBtn.addEventListener("click", async () => {
   formText.value = "";
 
   statusEl.className = "status ok";
-  statusEl.textContent = emailed
-    ? "sent to both inboxes 💌 (check spam folder just in case)"
-    : "saved to our love book 💌 — email sending needs a quick one-time setup (see the note beside the site files)";
+  statusEl.textContent = recorded
+    ? "recorded in our love book 💌 (see it in Netlify → Forms)"
+    : "couldn't reach the love book — check your connection and try again 🥺";
   sendBtn.disabled = false;
 });
 
